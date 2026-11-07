@@ -21,3 +21,13 @@ def set_dimension():
           f'{a, b}')
     return a, b
 
+
+def create_by_element(a, b):
+    array = np.zeros((a, b))
+    for i in range(a):
+        for j in range(b):
+            array[i,j] = ask_int(f'a[{i + 1},{j + 1}] = ')
+
+    print(f'Массив создан:\n'
+          f'{array}')
+    return array
