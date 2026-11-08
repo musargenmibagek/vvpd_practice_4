@@ -107,6 +107,24 @@ def creation_menu(a, b):
             print('Выберите корректный пункт')
 
 
+def run_func(array, choice):
+    if choice == '1':
+        task_7(array)
+    elif choice == '2':
+        print(task_9(array))
+    elif choice == '3':
+        print(task_26(array))
+    elif choice == '4':
+        print(task_29(array))
+    elif choice == '5':
+        for summ, i in task_31(array):
+            print(f'{i}-ая строка: {summ}')
+    elif choice == '0':
+        return None
+    else:
+        print('Выберите корректный пункт')
+
+
 def main():
     while (user_input := input('Меню\n'
                                '1. Ввести размер массива\n'
