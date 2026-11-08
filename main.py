@@ -53,3 +53,9 @@ def task_7(array):
     print(f'Главная диагональ: {main_diag}\n'
           f'Побочная диагональ: {side_diag}')
 
+
+def task_9(array):
+    """Вычислить сумму элементов массива,
+    расположенных выше главной диагонали."""
+    return np.sum(np.triu(array, 1))
+
