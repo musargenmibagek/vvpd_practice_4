@@ -45,3 +45,11 @@ def view_array(array):
     print('Массив:')
     print(array)
 
+
+def task_7(array):
+    """Напечатать главную и побочную диагонали двумерного массива."""
+    main_diag = np.diag(array)
+    side_diag = np.diag(np.fliplr(array))
+    print(f'Главная диагональ: {main_diag}\n'
+          f'Побочная диагональ: {side_diag}')
+
