@@ -59,3 +59,13 @@ def task_9(array):
     расположенных выше главной диагонали."""
     return np.sum(np.triu(array, 1))
 
+
+def task_26(array):
+    """Найти минимальный элемент среди максимальных элементов
+    строк двумерного массива целых чисел. Определить номер строки
+    и столбца такого элемента."""
+    max_row = np.max(array, axis=1)
+    i = np.argmin(max_row)
+    j = np.argmax(array[i])
+    return int(i), int(j)
+
