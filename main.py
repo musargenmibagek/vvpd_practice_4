@@ -94,3 +94,75 @@ def task_31(array):
         row_sums.append([int(row_sum), i])
     return row_sums
 
+
+def creation_menu(a, b):
+    if (choice := input('1. Ввести массив вручную\n'
+                        '2. Создать автоматически\n'
+                        '0. Назад\n')) != '0':
+        if choice == '1':
+            return create_by_element(a, b)
+        elif choice == '2':
+            return create_random(a, b)
+        else:
+            print('Выберите корректный пункт')
+
+
+def run_func(array, choice):
+    if choice == '1':
+        task_7(array)
+    elif choice == '2':
+        print(task_9(array))
+    elif choice == '3':
+        print(task_26(array))
+    elif choice == '4':
+        print(task_29(array))
+    elif choice == '5':
+        for summ, i in task_31(array):
+            print(f'{i}-ая строка: {summ}')
+    elif choice == '0':
+        return None
+    else:
+        print('Выберите корректный пункт')
+
+
+def menu(choice, info):
+    if choice == '1':
+        info['a'], info['b'] = set_dimension()
+    elif choice == '2':
+        info['array'] = creation_menu(info['a'], info['b'])
+    elif choice == '3':
+        view_array(info['array'])
+    elif choice == '4':
+        while (user_input := input('Выберите функцию\n'
+                                   '1. (7) Напечатать главную и '
+                                   'побочную диагонали\n'
+                                   '2. (9) Сумма элементов выше '
+                                   'главной диагонали\n'
+                                   '3. (26) Индекс минимального элемента среди '
+                                   'максимальных элементов строк\n'
+                                   '4. (29) Заменить элементы меньше '
+                                   'суммы первой строки на эту сумму\n'
+                                   '5. (31) Суммы положительных элементов, '
+                                   'стоящих в строках, не содержащих 0\n'
+                                   '0. Назад\n')) != '0':
+            run_func(info['array'], user_input)
+    else:
+        print('Выберите корректный пункт')
+
+
+def main():
+    array_info = {'a': 0, 'b': 0, 'array': None}
+    while (user_input := input('Меню\n'
+                               '1. Ввести размер массива\n'
+                               '2. Создать массив\n'
+                               '3. Просмотреть массив\n'
+                               '4. Выполнить функцию\n'
+                               '0. Выход\n')) != '0':
+        try:
+            menu(user_input, array_info)
+        except ValueError as e:
+            print(e)
+
+
+if __name__ == '__main__':
+    main()
