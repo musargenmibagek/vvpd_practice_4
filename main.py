@@ -94,3 +94,19 @@ def task_31(array):
         row_sums.append([int(row_sum), i])
     return row_sums
 
+
+def main():
+    while (user_input := input('Меню\n'
+                               '1. Ввести размер массива\n'
+                               '2. Создать массив\n'
+                               '3. Просмотреть массив\n'
+                               '4. Выполнить функцию\n'
+                               '0. Выход\n')) != '0':
+        try:
+            ...
+        except ValueError as e:
+            print(e)
+
+
+if __name__ == '__main__':
+    main()
