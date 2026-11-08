@@ -31,3 +31,12 @@ def create_by_element(a, b):
     print(f'Массив создан:\n'
           f'{array}')
     return array
+
+
+def create_random(a, b):
+    array = np.random.randint(101, size=(a, b))
+
+    print(f'Массив создан:\n'
+          f'{array}')
+    return array
+
