@@ -45,3 +45,52 @@ def view_array(array):
     print('Массив:')
     print(array)
 
+
+def task_7(array):
+    """Напечатать главную и побочную диагонали двумерного массива."""
+    main_diag = np.diag(array)
+    side_diag = np.diag(np.fliplr(array))
+    print(f'Главная диагональ: {main_diag}\n'
+          f'Побочная диагональ: {side_diag}')
+
+
+def task_9(array):
+    """Вычислить сумму элементов массива,
+    расположенных выше главной диагонали."""
+    return np.sum(np.triu(array, 1))
+
+
+def task_26(array):
+    """Найти минимальный элемент среди максимальных элементов
+    строк двумерного массива целых чисел. Определить номер строки
+    и столбца такого элемента."""
+    max_row = np.max(array, axis=1)
+    i = np.argmin(max_row)
+    j = np.argmax(array[i])
+    return int(i), int(j)
+
+
+def task_29(array):
+    """В двумерном массиве целых чисел заменить все элементы,
+     меньшие суммы элементов первой строки на эту сумму."""
+    array = np.copy(array)
+    first_row_sum = array[0].sum()
+    array[array < first_row_sum] = first_row_sum
+    return array
+
+
+def task_31(array):
+    """Составьте программу вычисления суммы тех положительных
+    элементов двумерного массива А, которые стоят в строках,
+    не содержащих нулевых элементов."""
+    row_sums = []
+    for i, row in enumerate(array, 1):
+        if 0 in row:
+            continue
+        row_sum = 0
+        for number in row:
+            if number > 0:
+                row_sum += number
+        row_sums.append([int(row_sum), i])
+    return row_sums
+
