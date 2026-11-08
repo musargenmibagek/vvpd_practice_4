@@ -95,6 +95,18 @@ def task_31(array):
     return row_sums
 
 
+def creation_menu(a, b):
+    if (choice := input('1. Ввести массив вручную\n'
+                        '2. Создать автоматически\n'
+                        '0. Назад\n')) != '0':
+        if choice == '1':
+            return create_by_element(a, b)
+        elif choice == '2':
+            return create_random(a, b)
+        else:
+            print('Выберите корректный пункт')
+
+
 def main():
     while (user_input := input('Меню\n'
                                '1. Ввести размер массива\n'
