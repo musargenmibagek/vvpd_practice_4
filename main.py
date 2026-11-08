@@ -69,3 +69,11 @@ def task_26(array):
     j = np.argmax(array[i])
     return int(i), int(j)
 
+
+def task_29(array):
+    """В двумерном массиве целых чисел заменить все элементы,
+     меньшие суммы элементов первой строки на эту сумму."""
+    array = np.copy(array)
+    first_row_sum = array[0].sum()
+    array[array < first_row_sum] = first_row_sum
+    return array
