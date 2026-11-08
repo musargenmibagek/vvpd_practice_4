@@ -125,7 +125,33 @@ def run_func(array, choice):
         print('Выберите корректный пункт')
 
 
+def menu(choice, info):
+    if choice == '1':
+        info['a'], info['b'] = set_dimension()
+    elif choice == '2':
+        info['array'] = creation_menu(info['a'], info['b'])
+    elif choice == '3':
+        view_array(info['array'])
+    elif choice == '4':
+        while (user_input := input('Выберите функцию\n'
+                                   '1. (7) Напечатать главную и '
+                                   'побочную диагонали\n'
+                                   '2. (9) Сумма элементов выше '
+                                   'главной диагонали\n'
+                                   '3. (26) Индекс минимального элемента среди '
+                                   'максимальных элементов строк\n'
+                                   '4. (29) Заменить элементы меньше '
+                                   'суммы первой строки на эту сумму\n'
+                                   '5. (31) Суммы положительных элементов, '
+                                   'стоящих в строках, не содержащих 0\n'
+                                   '0. Назад\n')) != '0':
+            run_func(info['array'], user_input)
+    else:
+        print('Выберите корректный пункт')
+
+
 def main():
+    array_info = {'a': 0, 'b': 0, 'array': None}
     while (user_input := input('Меню\n'
                                '1. Ввести размер массива\n'
                                '2. Создать массив\n'
@@ -133,7 +159,7 @@ def main():
                                '4. Выполнить функцию\n'
                                '0. Выход\n')) != '0':
         try:
-            ...
+            menu(user_input, array_info)
         except ValueError as e:
             print(e)
 
