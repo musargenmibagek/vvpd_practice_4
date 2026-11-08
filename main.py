@@ -77,3 +77,20 @@ def task_29(array):
     first_row_sum = array[0].sum()
     array[array < first_row_sum] = first_row_sum
     return array
+
+
+def task_31(array):
+    """Составьте программу вычисления суммы тех положительных
+    элементов двумерного массива А, которые стоят в строках,
+    не содержащих нулевых элементов."""
+    row_sums = []
+    for i, row in enumerate(array, 1):
+        if 0 in row:
+            continue
+        row_sum = 0
+        for number in row:
+            if number > 0:
+                row_sum += number
+        row_sums.append([int(row_sum), i])
+    return row_sums
+
