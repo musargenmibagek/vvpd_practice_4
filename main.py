@@ -40,3 +40,8 @@ def create_random(a, b):
           f'{array}')
     return array
 
+
+def view_array(array):
+    print('Массив:')
+    print(array)
+
