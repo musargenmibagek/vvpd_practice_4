@@ -34,7 +34,7 @@ def create_by_element(a, b):
 
 
 def create_random(a, b):
-    array = np.random.randint(101, size=(a, b))
+    array = np.random.randint(300, size=(a, b))
 
     print(f'Массив создан:\n'
           f'{array}')
